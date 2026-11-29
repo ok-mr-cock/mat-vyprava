@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maturitní výprava</title>
+<style>
+:root{--bg1:#1b1446;--bg2:#0a0824;--fg:#f5f3ff;--muted:#b9b2e6;--card:rgba(255,255,255,.09);--line:#7a6af0;--gold:#ffc83d;--ok:#2fb84f;--bad:#e5483b;--btn:#ffc83d;--btnfg:#1a1330;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#efeaff;--bg2:#d8ceff;--fg:#1a1330;--muted:#5a4f9a;--card:rgba(255,255,255,.75);--line:#6a5af0}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(165deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--fg);font-family:Arial,Helvetica,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 4vw 40px}
+h1{font-size:24px;margin:8px 0 2px;text-align:center}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 16px}
+.reg{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;width:100%;color:var(--fg);text-align:left;font-size:16px}
+.reg.lock{opacity:.4;cursor:default}
+.reg .ic{font-size:34px}.reg b{display:block;font-size:18px}.reg small{color:var(--muted)}
+.reg .st{margin-left:auto;color:var(--gold);font-size:20px;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--muted);margin-bottom:8px}
+.hearts{font-size:22px;letter-spacing:2px}
+.bar{height:10px;border-radius:5px;background:var(--card);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--line);transition:width .3s}
+.boss .bar i{background:var(--bad)}
+.story{background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--muted);margin-bottom:10px;line-height:1.45}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 16px}
+.q{font-size:clamp(17px,4.8vw,21px);line-height:1.55}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font-size:.95em}
+.fr i{font-style:normal;padding:0 4px;line-height:1.2}.fr i:first-child{border-bottom:2px solid currentColor}
+.ans{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ans input{font-size:20px;width:min(190px,45vw);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;color:#111}
+.ans .u{font-size:18px}
+.k{border:2px solid var(--line);background:transparent;color:var(--fg);border-radius:8px;font-size:18px;width:44px;height:44px;cursor:pointer}
+.btn{display:block;margin:16px auto 0;border:0;border-radius:12px;background:var(--btn);color:var(--btnfg);font-size:18px;font-weight:bold;padding:13px 28px;cursor:pointer}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:16px}
+.fb.ok{background:rgba(47,184,79,.25);border:2px solid var(--ok)}.fb.bad{background:rgba(229,72,59,.22);border:2px solid var(--bad)}.fb.warn{background:rgba(255,200,61,.2);border:2px solid var(--gold)}
+.end{text-align:center;padding:24px 8px}.end .big{font-size:60px}.end h2{margin:6px 0}
+.back{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+//GEN-START
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pk=a=>a[R(0,a.length-1)];
+const nz=(a,b)=>{let x;do{x=R(a,b)}while(x===0);return x};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a*b/gcd(a,b);
+const fm=n=>String(n).replace('-','−').replace('.',',');
+const sg=b=>b===0?'':b<0?' − '+fm(-b):' + '+fm(b);
+const lx=b=>b===0?'':b<0?' − '+(b===-1?'':-b)+'x':' + '+(b===1?'':b)+'x';
+const co=k=>k===1?'':k===-1?'−':fm(k);
+const sb=n=>String(n).replace(/\d/g,x=>'₀₁₂₃₄₅₆₇₈₉'[x]);
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const dv=n=>{const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r};
+const FR=(p,q)=>{const g=gcd(p,q);return[p/g,q/g]};
+const N=(q,a,u,e)=>({q,a,u:u||'',k:'num',e});
+const FQ=(q,p,qq,e)=>({q,a:FR(p,qq),u:'',k:'frac',e});
+
+const REG=[
+{n:'Procentní pustina',ic:'🏜️',boss:'Slevový drak',
+ story:'Pustinou vládne Slevový drak. Prý nikdo nespočítá, kolik skutečně stojí věci po slevách. Dokaž, že lžete a že to umíš ty.',
+ gens:[
+ ()=>{const p=20*R(10,100),s=pk([10,15,20,25,30,40]),v=p*(100-s)/100;return N(`Bunda stála ${p} Kč. Obchod ji zlevnil o ${s} %. Kolik Kč stojí po slevě?`,v,'Kč',`${p} · ${fm((100-s)/100)} = ${v} Kč`)},
+ ()=>{const b=pk([20,40,80,200,400]),pc=pk([5,10,15,20,25,30,40,60,75]),a=b*pc/100;return N(`Z ${b} vyrobených součástek bylo ${a} vadných. Kolik procent součástek bylo vadných?`,pc,'%',`${a} : ${b} · 100 = ${pc} %`)},
+ ()=>{const v=pk([10000,20000,30000]),p=pk([2,3,4,5]),K=v/10000*(100+p)*(100+p);return N(`Na účet uložíte ${v} Kč s úrokem ${p} % ročně. Úrok se připisuje na konci roku a v dalším roce se úročí i on (daň nepočítejte). Kolik Kč bude na účtu po dvou letech?`,K,'Kč',`${v} · ${fm((100+p)/100)}² = ${K} Kč`)},
+ ()=>{const o=R(5,40)*100,p=pk([10,20,25,50]),C=o*(100+p)/100;return N(`Po zdražení o ${p} % stojí zboží ${C} Kč. Kolik Kč stálo původně?`,o,'Kč',`${C} : ${fm((100+p)/100)} = ${o} Kč`)}],
+ bossGen:()=>{let X,i,d,ra;do{X=pk([400,800,1200,2000]);i=pk([10,20,25]);d=pk([10,20,25,50]);ra=(100+i)*(100-d)/10000}while(ra===1);
+  const X1=X*(100+i)/100,X2=X1*(100-d)/100,df=Math.round(Math.abs(1-ra)*10000)/100,dr=ra<1?'nižší':'vyšší';
+  return{intro:`Notebook stál ${X} Kč. Nejdřív zdražil o ${i} %, potom byl zlevněn o ${d} % (z nové ceny).`,subs:[
+  N('Kolik Kč stál notebook po zdražení?',X1,'Kč',`${X} · ${fm((100+i)/100)} = ${X1}`),
+  N('Kolik Kč stál po následné slevě?',X2,'Kč',`${X1} · ${fm((100-d)/100)} = ${X2}`),
+  N(`O kolik procent je konečná cena ${dr} než původní cena ${X} Kč? (Zapište jen číslo.)`,df,'%',`${X2} : ${X} = ${fm(ra)}, rozdíl od 1 je ${fm(df)} %`)]}}},
+{n:'Rovnicový les',ic:'🌲',boss:'Rovnicový obr',
+ story:'V lese se ztratily neznámé. Obr je schoval za rovnítka a odmítá je vydat, dokud nevyřešíš jeho hádanky.',
+ gens:[
+ ()=>{const x=nz(-6,8),a=R(2,7),c=pk([1,2,3,4,5,6,7].filter(v=>v!==a)),b=nz(-9,9),d=a*x+b-c*x;return N(`Řešte rovnici v množině R: ${a}x${sg(b)} = ${c}x${sg(d)}. Kolik je x?`,x,'',`(${a} − ${c})x = ${d} − (${fm(b)}), tedy ${a-c}x = ${d-b}, x = ${x}`)},
+ ()=>{const [p,q]=pk([[2,3],[2,5],[3,4],[3,6],[4,6],[2,4]]),l=lcm(p,q),x=l*R(1,4),r=x/p+x/q;return N(`Řešte rovnici v množině R: ${fr('x',p)} + ${fr('x',q)} = ${r}. Kolik je x?`,x,'',`Vynásobíme ${l}: ${l/p}x + ${l/q}x = ${r*l}, tedy ${l/p+l/q}x = ${r*l}, x = ${x}`)},
+ ()=>{const r1=R(-3,8),r2=R(-6,r1-1);return N(`Řešte v množině R rovnici x²${lx(-(r1+r2))}${sg(r1*r2)} = 0. Napište větší kořen.`,r1,'',`Hledáme čísla se součtem ${r1+r2} a součinem ${r1*r2}: kořeny jsou ${r1} a ${r2}`)},
+ ()=>{const x=R(2,9),y=R(1,x-1),s=x+y,d=x-y;return N(`Řešte soustavu rovnic: x + y = ${s} a x − y = ${d}. Kolik je x?`,x,'',`Sečtením rovnic: 2x = ${s+d}, x = ${x}`)}],
+ bossGen:()=>{const s=pk([20,25,40,50]),g=R(Math.ceil(s*.3),Math.floor(s*.45)),c=s-g,d=c-g,pc=g*100/s;
+  return{intro:`Ve třídě je ${s} žáků. Chlapců je o ${d} víc než dívek.`,subs:[
+  N('Kolik je ve třídě chlapců?',c,'',`c + g = ${s}, c − g = ${d}, takže 2c = ${s+d}, c = ${c}`),
+  N('Kolik je ve třídě dívek?',g,'',`${s} − ${c} = ${g}`),
+  N('Kolik procent žáků ve třídě tvoří dívky? (Zapište jen číslo.)',pc,'%',`${g} : ${s} · 100 = ${fm(pc)} %`)]}}},
+{n:'Posloupnostní hory',ic:'⛰️',boss:'Horský trol',
+ story:'Hory střeží trol, který počítá kroky nahoru. Každý další krok je o něco delší, nebo se pokaždé násobí. Poznáš který?',
+ gens:[
+ ()=>{const a=R(-5,12),d=nz(-6,7),n=R(8,20),v=a+(n-1)*d;return N(`Aritmetická posloupnost má první člen a₁ = ${fm(a)} a diferenci d = ${fm(d)}. Vypočtěte a${sb(n)}.`,v,'',`a${sb(n)} = ${fm(a)} + ${n-1}·(${fm(d)}) = ${fm(v)}`)},
+ ()=>{const a=R(-4,10),d=nz(-5,6),m=R(2,4),k=m+R(3,5),am=a+(m-1)*d,ak=a+(k-1)*d;return N(`V aritmetické posloupnosti platí a${sb(m)} = ${fm(am)} a a${sb(k)} = ${fm(ak)}. Vypočtěte diferenci d.`,d,'',`d = (${fm(ak)} − (${fm(am)})) : ${k-m} = ${fm(d)}`)},
+ ()=>{const a=R(1,5),q=pk([2,3,-2]),n=R(4,6),v=a*Math.pow(q,n-1);return N(`Geometrická posloupnost má první člen a₁ = ${a} a kvocient q = ${fm(q)}. Vypočtěte a${sb(n)}.`,v,'',`a${sb(n)} = ${a}·(${fm(q)})^${n-1} = ${fm(v)}`)},
+ ()=>{const a=R(-3,9),d=nz(-4,5),n=R(6,12),s=n*(2*a+(n-1)*d)/2;return N(`Aritmetická posloupnost má a₁ = ${fm(a)} a d = ${fm(d)}. Vypočtěte součet prvních ${n} členů s${sb(n)}.`,s,'',`s${sb(n)} = ${n}/2 · (2·${fm(a)} + ${n-1}·${fm(d)}) = ${fm(s)}`)}],
+ bossGen:()=>{const a=R(-8,12),d=nz(-5,6),S=2*a+6*d;return{intro:`V aritmetické posloupnosti platí: a₃ + a₅ = ${fm(S)} a a₁ = ${fm(a)}.`,subs:[
+  N('Vypočtěte diferenci d.',d,'',`a₃ + a₅ = 2a₁ + 6d, takže 6d = ${fm(S-2*a)}, d = ${fm(d)}`),
+  N('Vypočtěte a₄.',a+3*d,'',`a₄ = a₁ + 3d = ${fm(a+3*d)}`),
+  N('Vypočtěte s₅ (součet prvních pěti členů).',5*a+10*d,'',`s₅ = 5/2 · (2a₁ + 4d) = ${fm(5*a+10*d)}`)]}}},
+{n:'Funkční údolí',ic:'🌄',boss:'Funkční fénix',
+ story:'V údolí žije fénix, jehož křídla jsou grafy funkcí. Ohně se zbavíš jen tehdy, když správně odečteš čísla z jeho grafů.',
+ gens:[
+ ()=>{const k=nz(-4,5),x=nz(-6,6),q=-k*x;return N(`Lineární funkce f je dána předpisem y = ${co(k)}x${sg(q)}. V jakém bodě x protíná její graf osu x?`,x,'',`${co(k)}x${sg(q)} = 0, tedy x = ${x}`)},
+ ()=>{const h=R(-5,5),kv=R(-8,8),b=-2*h,c=h*h+kv;return N(`Kvadratická funkce f je dána předpisem y = x²${lx(b)}${sg(c)}. Určete nejmenší hodnotu funkce f.`,kv,'',`Vrchol má x = ${h}, a f(${h}) = ${kv}`)},
+ ()=>{const k=pk([12,18,20,24,30,36]),a=pk(dv(k)),c=pk(dv(k).filter(v=>v!==a));return N(`Graf nepřímé úměrnosti y = k/x prochází bodem A[${a}; ${k/a}]. Určete hodnotu funkce pro x = ${c}.`,k/c,'',`k = ${a}·${k/a} = ${k}, y = ${k} : ${c} = ${k/c}`)},
+ ()=>{const k=nz(-3,4),q=nz(-6,6),x1=R(1,3),x2=x1+R(1,4);return N(`Graf lineární funkce prochází body A[${x1}; ${k*x1+q}] a B[${x2}; ${k*x2+q}]. Určete hodnotu f(0).`,q,'',`k = ${fm(k)}, q = ${k*x1+q} − (${fm(k)})·${x1} = ${fm(q)}`)}],
+ bossGen:()=>{const k=nz(-4,5),q=R(-6,6),x1=R(-3,2),x2=x1+R(1,3),x3=nz(-5,6),y3=k*x3+q;return{intro:`Graf lineární funkce f prochází body A[${fm(x1)}; ${fm(k*x1+q)}] a B[${fm(x2)}; ${fm(k*x2+q)}].`,subs:[
+  N('Určete směrnici k.',k,'',`k = (y₂ − y₁) : (x₂ − x₁) = ${fm(k)}`),
+  N('Určete absolutní člen q, tedy f(0).',q,'',`q = y₁ − k·x₁ = ${fm(q)}`),
+  N(`Pro které x platí f(x) = ${fm(y3)}?`,x3,'',`${fm(k)}x${sg(q)} = ${fm(y3)}, x = ${fm(x3)}`)]}}},
+{n:'Řeka pravděpodobnosti',ic:'🌊',boss:'Pravděpodobnostní kraken',
+ story:'Řekou se plaví kraken a losuje oběti z osudí. Jestli chceš přeplout, musíš znát své šance a umět počítat možnosti.',
+ gens:[
+ ()=>{const s=pk([3,4,5,6,8,9,10,11]),c=6-Math.abs(s-7);return FQ(`Hodíme dvěma pravidelnými šestistěnnými kostkami. S jakou pravděpodobností padne součet ${s}? Výsledek zapište zlomkem v základním tvaru.`,c,36,`Příznivých dvojic je ${c} z 36 možných, zkrátíme na základní tvar`)},
+ ()=>{const r=R(2,7),b=R(2,8);return FQ(`V osudí je ${r} červených a ${b} modrých kuliček. Táhneme jednu kuličku. S jakou pravděpodobností bude červená? Výsledek zapište zlomkem v základním tvaru.`,r,r+b,`${r}/${r+b}, zkrátíme na základní tvar`)},
+ ()=>{const v=R(0,2);if(v===0){const n=R(5,10),k=pk([2,3]),c=k===2?n*(n-1)/2:n*(n-1)*(n-2)/6;return N(`Z ${n} žáků vybíráme ${k===2?'dvoučlennou':'tříčlennou'} delegaci. Kolika způsoby to lze udělat?`,c,'',`Kombinace: C(${n}, ${k}) = ${c}`)}
+  if(v===1){const n=R(4,6),f=[1,1,2,6,24,120,720][n];return N(`Kolika způsoby se může ${n} lidí seřadit do fronty?`,f,'',`${n}! = ${f}`)}
+  const m=R(3,5),L=R(3,4);return N(`Kolik různých ${L}místných kódů lze vytvořit z číslic 1 až ${m}, mohou-li se číslice opakovat?`,Math.pow(m,L),'',`${m}^${L} = ${Math.pow(m,L)}`)},
+ ()=>{const n=R(2,4);return FQ(`Mincí hodíme ${n}krát za sebou. S jakou pravděpodobností padne aspoň jednou líc? Výsledek zapište zlomkem v základním tvaru.`,Math.pow(2,n)-1,Math.pow(2,n),`Opačný jev: všude rub, to je 1/${Math.pow(2,n)}. Hledaná pravděpodobnost je 1 − 1/${Math.pow(2,n)}`)}],
+ bossGen:()=>{const r=R(3,5),b=R(2,4),g=R(1,3),T=r+b+g;return{intro:`V osudí je ${r} červených, ${b} modrých a ${g} zelených kuliček.`,subs:[
+  FQ('Táhneme jednu kuličku. S jakou pravděpodobností bude červená? (Zlomek v základním tvaru.)',r,T,`${r}/${T}`),
+  FQ('Táhneme jednu kuličku. S jakou pravděpodobností nebude modrá? (Zlomek v základním tvaru.)',r+g,T,`${r+g}/${T}`),
+  FQ('Táhneme dvě kuličky za sebou bez vracení. S jakou pravděpodobností budou obě červené? (Zlomek v základním tvaru.)',r*(r-1),T*(T-1),`(${r}/${T})·(${r-1}/${T-1})`)]}}},
+{n:'Geometrická pevnost',ic:'🏰',boss:'Strážce maturity',
+ story:'Poslední pevnost. Brány jsou trojúhelníky, věže válce a kvádry. Strážce maturity si dává záležet, aby tě pustil dál jen s důkazem, že umíš geometrii.',
+ gens:[
+ ()=>{const [a,b,c]=pk([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25],[20,21,29]]);return R(0,1)?N(`Pravoúhlý trojúhelník má odvěsny ${a} cm a ${b} cm. Vypočtěte délku přepony.`,c,'cm',`c² = ${a}² + ${b}² = ${a*a+b*b}, c = ${c} cm`):N(`Pravoúhlý trojúhelník má přeponu ${c} cm a jednu odvěsnu ${a} cm. Vypočtěte druhou odvěsnu.`,b,'cm',`b² = ${c}² − ${a}² = ${c*c-a*a}, b = ${b} cm`)},
+ ()=>{const a=R(2,8),b=R(2,8),c=R(2,8);return R(0,1)?N(`Kvádr má rozměry ${a} cm, ${b} cm a ${c} cm. Vypočtěte jeho objem.`,a*b*c,'cm³',`V = ${a}·${b}·${c}`):N(`Kvádr má rozměry ${a} cm, ${b} cm a ${c} cm. Vypočtěte jeho povrch.`,2*(a*b+b*c+a*c),'cm²',`S = 2·(${a*b} + ${b*c} + ${a*c})`)},
+ ()=>{const r=R(2,6),v=R(3,10);return N(`Válec má poloměr podstavy ${r} cm a výšku ${v} cm. Jeho objem je V = k·π cm³. Určete k.`,r*r*v,'',`V = π·r²·v = π·${r*r}·${v}`)},
+ ()=>{const n=pk([5,6,8,10,12]);return N(`Určete velikost vnitřního úhlu pravidelného ${n}-úhelníku (ve stupních).`,(n-2)*180/n,'°',`(${n} − 2)·180° : ${n}`)},
+ ()=>{const k=R(2,4);return R(0,1)?N(`Obvod trojúhelníku je ${R(4,9)*3} cm. Podobný trojúhelník je ${k}krát větší. Jaký má obvod?`,0,'cm',''):N('',0,'','')}],
+ bossGen:()=>{const [a,b,c]=pk([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[7,24,25],[20,21,29]]);return{intro:`Pravoúhlý trojúhelník ABC má odvěsny a = ${a} cm a b = ${b} cm.`,subs:[
+  N('Vypočtěte délku přepony c.',c,'cm',`c² = ${a*a+b*b}, c = ${c}`),
+  N('Vypočtěte obvod trojúhelníku.',a+b+c,'cm',`${a} + ${b} + ${c}`),
+  N('Vypočtěte obsah trojúhelníku.',a*b/2,'cm²',`S = a·b : 2 = ${a*b/2}`)]}}}
+];
+// podobnost: nahrazuje poslední generátor oblasti 6
+REG[5].gens[4]=()=>{const k=R(2,4);if(R(0,1)){const o=R(4,9)*3;return N(`Obvod trojúhelníku je ${o} cm. Podobný trojúhelník je ${k}krát větší. Jaký má obvod?`,o*k,'cm',`Obvod se zvětší ${k}krát: ${o}·${k}`)}const S=R(2,9)*2;return N(`Obsah trojúhelníku je ${S} cm². Podobný trojúhelník má všechny strany ${k}krát větší. Jaký má obsah?`,S*k*k,'cm²',`Obsah se zvětší ${k}² = ${k*k}krát: ${S}·${k*k}`)};
+//GEN-END
+
+const $=id=>document.getElementById(id);
+const app=document.getElementById('app');
+let prog=[0,0,0,0,0,0];
+try{const s=JSON.parse(localStorage.getItem('maturita-vyprava')||'null');if(Array.isArray(s)&&s.length===6)prog=s.map(x=>+x||0)}catch(e){}
+const save=()=>{try{localStorage.setItem('maturita-vyprava',JSON.stringify(prog))}catch(e){}};
+let ri,queue,qi,hearts,mist,cur,locked;
+
+function home(){
+ const tot=prog.reduce((a,b)=>a+b,0);
+ app.innerHTML=`<h1>Maturitní výprava</h1><p class="sub">Šest království, šest bossů, úlohy jako v didaktickém testu (základní úroveň). Hvězdy: ${tot} / 18</p>`+
+ REG.map((r,i)=>{const open=i===0||prog[i-1]>0;return `<button class="reg${open?'':' lock'}" data-i="${i}"><span class="ic">${open?r.ic:'🔒'}</span><span><b>${i+1}. ${r.n}</b><small>Boss: ${r.boss}</small></span><span class="st">${'★'.repeat(prog[i])}${'☆'.repeat(3-prog[i])}</span></button>`}).join('');
+ app.querySelectorAll('.reg').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===0||prog[i-1]>0)start(i)});
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(i){
+ ri=i;const r=REG[i];hearts=3;mist=0;qi=0;
+ const bs=r.bossGen();
+ queue=shuffle(r.gens.slice()).slice(0,4).map(g=>({t:g(),boss:false})).concat(bs.subs.map(t=>({t,boss:true,intro:bs.intro})));
+ show();
+}
+function show(){
+ const r=REG[ri],it=queue[qi],t=it.t;locked=false;
+ const hp=it.boss?Math.round((queue.length-qi)/3*100):0;
+ app.innerHTML=`<div class="top"><button class="back" id="bk">← Mapa</button><span>${r.ic} ${r.n}</span><span class="hearts">${'❤️'.repeat(hearts)}${'🖤'.repeat(3-hearts)}</span></div>`+
+ `<div class="${it.boss?'boss':''}"><div class="bar"><i style="width:${it.boss?hp:(qi/queue.length*100)}%"></i></div></div>`+
+ (qi===0?`<div class="story">${r.story}</div>`:'')+
+ (it.boss?`<div class="story">⚔️ <b>${r.boss}</b> (zbývá ${queue.length-qi} z 3 útoků)<br>${it.intro}</div>`:`<div class="top"><span>Úloha ${qi+1} z 4</span></div>`)+
+ `<div class="card"><div class="q">${t.q}</div><div class="ans"><input id="in" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" placeholder="odpověď"><span class="u">${t.u}</span><button class="k" data-c="−">−</button><button class="k" data-c="/">/</button><button class="k" data-c=",">,</button></div><div id="fb"></div><button class="btn" id="go">Odpovědět</button></div>`;
+ $('bk').onclick=home;
+ app.querySelectorAll('.k').forEach(b=>b.onclick=()=>{const i=$('in');i.value+=b.dataset.c;i.focus()});
+ $('go').onclick=answer;$('in').addEventListener('keydown',e=>{if(e.key==='Enter')answer()});
+}
+function parse(s){s=s.trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/\s+/g,'');
+ if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)){const[p,q]=s.split('/').map(Number);return q?{v:p/q,p,q,f:true}:null}
+ if(/^-?\d+(\.\d+)?$/.test(s))return{v:+s,f:false};return null}
+function answer(){
+ if(locked)return;const t=queue[qi].t,fb=$('fb'),x=parse($('in').value);
+ if(!x){fb.innerHTML='<div class="fb warn">Zapiš odpověď číslem (u zlomku ve tvaru čitatel/jmenovatel).</div>';return}
+ let good,warn=null;
+ if(t.k==='frac'){const[P,Q]=t.a;good=Math.abs(x.v-P/Q)<1e-9;
+  if(good&&(!x.f||gcd(x.p,x.q)!==1||x.q<0))warn='Hodnota sedí, ale zapiš ji zlomkem v základním tvaru (zkrať ho).';
+  else if(good&&x.f&&(x.p!==P||x.q!==Q))warn='Hodnota sedí, ale zapiš ji zlomkem v základním tvaru (zkrať ho).'}
+ else good=Math.abs(x.v-t.a)<0.011;
+ if(warn){fb.innerHTML=`<div class="fb warn">${warn}</div>`;return}
+ locked=true;
+ const ans=t.k==='frac'?`${t.a[0]}/${t.a[1]}`:fm(t.a);
+ if(!good){hearts--;mist++}
+ fb.innerHTML=`<div class="fb ${good?'ok':'bad'}"><b>${good?'Správně!':'Chyba. Správná odpověď je '+ans+(t.u?' '+t.u:'')+'.'}</b><br>${t.e}</div>`;
+ $('go').textContent=hearts<=0?'Pokračovat':'Další';$('go').onclick=next;
+}
+function next(){
+ if(hearts<=0)return end(false);
+ qi++;qi>=queue.length?end(true):show();
+}
+function end(win){
+ const r=REG[ri];let st=0;
+ if(win){st=mist===0?3:mist<=1?2:1;if(st>prog[ri]){prog[ri]=st;save()}}
+ const last=win&&ri===5;
+ app.innerHTML=`<div class="end"><div class="big">${win?(last?'🎓':'🏆'):'💀'}</div><h2>${win?(last?'Maturitní diplom!':r.boss+' padl!'):'Boss tě porazil'}</h2><p>${win?'Hvězdy: '+'★'.repeat(st)+'☆'.repeat(3-st)+(mist?` (chyb: ${mist})`:' (bez chyby)'):'Zkus to znovu s novými úlohami.'}</p>${last?`<p>Celkem hvězd: ${prog.reduce((a,b)=>a+b,0)} / 18</p>`:''}<button class="btn" id="a1">${win?'Zpět na mapu':'Zkusit znovu'}</button>${win?'':'<button class="btn" id="a2" style="background:transparent;color:var(--fg);border:2px solid var(--line)">Mapa</button>'}</div>`;
+ $('a1').onclick=()=>win?home():start(ri);if($('a2'))$('a2').onclick=home;
+}
+home();
+</script>
+</body>
+</html>
